@@ -1,105 +1,104 @@
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.7352.1794561604243959263
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.15135.1795516044973976650
  for <poky@lists.yoctoproject.org>;
- Fri, 13 Nov 2026 01:20:04 -0800
+ Tue, 24 Nov 2026 02:27:25 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=LuSEWyrQ;
- spf=pass (domain: smile.fr, ip: 209.85.128.41, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so3917865e9.3
-        for <poky@lists.yoctoproject.org>; Fri, 13 Nov 2026 01:20:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1794561602; x=1795166402; darn=lists.yoctoproject.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lKsYGY3pK0NzBRNJhknB/bc6w6kKZn5PTtX/HxH4L+Q=;
-        b=LuSEWyrQ1ai6cv5BckILut8IO76LC55I1oJzwM9nVkiMsRyoY3DhsWfuC6DqHta5z4
-         dDmQS0ELiqnqkIiJXbSqvLQcN8OLS9PqRjt2ydWDNl1l3/Is+l+40I6ktty6v2RiYxYy
-         ks6u4wEdFLVGcM8umMpOEs3qn8xRWfN/I3p1i+69gzGbYFgG34Kj19jRexMv3zw6SScO
-         Qc5oHl26cOX+ezt8zmhsWmkXHNyQmR3aCNkV25DWAkLZPrmOJ+wy/tZkny/w7OqVFlnK
-         p4n4uO2DX8LUBB+1GEimEqp/t3BKXHajzPa3ZF60QSIjoKvySd8zrP9lUEs7AzLfWJP0
-         M5Ug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1794561602; x=1795166402;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lKsYGY3pK0NzBRNJhknB/bc6w6kKZn5PTtX/HxH4L+Q=;
-        b=PLUzAck/wyoFFY8yIS1S0PHseolivnQ9U5/Julzrk69SXxNYlI69VFD40HdGRtIMEu
-         90GYksczXodOys92dBOWb82VjMm//m2xXFolxRZvKHq8IlgpKoaNdIp3Qe2l3fstwIdz
-         oaaHRZ8nO4ksOxJoRq2BrOc95k/XVz7ubW8WC5wCdbo1UNGCaN0mUbdBq9cVlneKCa5G
-         B4kg+0L4gIV0NeTvDlDiyqoYAtq7alL8pKjulmh+Hx01zIKsefFz90eMDK1LvgTcYMUV
-         1oEiN9x5pYY4rbSshLQqzM7we/2fN5POb6AWmChrLfYAzw64Q5k8ccPf/4Fd4RHRNKIS
-         Qg7g==
-X-Gm-Message-State: APuU4Z9dB0xjLvKinHI7kvq2Ei8U7DeJQwTQEilKWJ9c+e8IGeEv5qEs
-	GggRc8+0iYXytvuOsGl6U/0EMum2lSlyROfTfg+hUcNpTJTat494V7l8zEmPKt/8CTvdHSnsqd1
-	x0MAxVdA=
-X-Gm-Gg: AYBFou0Z1kuqXgRqfx7AQ7T3/CDgzpnIWKRcGfEpsOrP0uFtT8dsNpTrcg01bOJeFl8
-	v/SUfFTENx5Mr/5ndi+xfDi51k76zkqFHTMz1JWVqWVbMYkAY2AEFUhUz8i+0nNW5u3AOTqqkde
-	9BxijJ0OS59TcKMOhzNM24N97z7iiTsCImNV5wVfBbnmqzx9igzbSWPt3q74VT3mkWOAo2fCTv+
-	DwFSW6D9YToTKxhyAE75Ik93q/Atj8H1GD4lG9GRZIX83szz9z/Fz8TE7Zg1brSa4jYcw8b+eqR
-	0ZZIVpGsnC5G3vArXzERVj6bYAM6G0mBK99t3sWuBdxDq5o56lptmkrOXshXZ58c7+nJAYC+4GG
-	an5FFPuC/EGFqKiuES05XvFNXoJaREEPpUec7PPMrxisHGEAoe9JHus7aX05VCruAsqUwiEz1zK
-	oF4y7V2eox9tWEp+iD0xEDnobxftXW3u9QMqzgyIzLicSLXjONRUZMIjoKvl5BJ3PIqwobD5veC
-	3Z2D+Pjj4VXcrZHKPWW7eNtKNA10lFC2jWmJQed53oHp23b3EeSfsdvj+DiTsIwo4p/pBWug6qT
-	lAjuqgIHQUWDsYvvlfiDG4J+tn8dOytZrJeap+x9mWPXz2bl0hoOVNgzOOTSM5ue0J6G8esnNDc
-	Wc6sP+Z3vcZ+VMiR+rGEgnvBSWYUfXw==
-X-Received: by 2002:a05:600c:46c9:b0:4a1:f8cb:7d70 with SMTP id 5b1f17b1804b1-4bb55aa51ecmr38053585e9.24.1794561602290;
-        Fri, 13 Nov 2026 01:20:02 -0800 (PST)
-Return-Path: <yoann.congal@smile.fr>
-Received: from FRSMI25-LASER.home (2a01cb001331aa00d795e58479169e39.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:d795:e584:7916:9e39])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb4e2842e6sm137937305e9.4.2026.11.13.01.20.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 13 Nov 2026 01:20:01 -0800 (PST)
-From: Yoann Congal <yoann.congal@smile.fr>
-To: poky@lists.yoctoproject.org
-Cc: Paul Barker <paul@pbarker.dev>
-Subject: [meta-yocto][wrynose 0/3] Pull request (cover letter only)
-Date: Fri, 13 Nov 2026 10:19:17 +0100
-Message-ID: <cover.1794561483.git.yoann.congal@smile.fr>
-X-Mailer: git-send-email 2.55.0
+ dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=ZxNyhzh0;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: qti.qualcomm.com, ip: 205.220.168.131, mailfrom: vpuar@qti.qualcomm.com)
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AO8VOkM3701098
+	for <poky@lists.yoctoproject.org>; Tue, 24 Nov 2026 10:27:24 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=z2x7I1xPVDCorzXrNEFTdM
+	BlhiMj2SigcoMtcW5fAnI=; b=ZxNyhzh08VieiOUpokcfxvxOx7RNVnLz3m8i+D
+	+xpPhaKhZ7KIuH5aiRZ3SjK3dgsd5rlSdwT8ytcjkM+Clap5iIrJOO+c9wRL/m5A
+	JY5QT8+1vF5IbJ1lXLhv6WsH/1YQhT/mDoGCQReymNAqUvNdljD1jepbXHNVy6kC
+	hVf5PJ/gRdBC6lj2GNmyEu1kqpk+JvgyQdCrKnTEbDJk+RtsGaLCovCsIdSZuYDb
+	6MFvNNcqeg55p+fy8MbhFvZO5JoqIw/souyqMbz4zpLSEktOK6icg/GD0lUbFnEz
+	AQlTBAl/cW2+cKSbwOY7sAaEVhmbtCP9qr0dJY6s6D9DuN+g==
+Received: from nalasppmta05.qualcomm.com (Global_NAT1.qualcomm.com [129.46.96.20])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j50ky22kr-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <poky@lists.yoctoproject.org>; Tue, 24 Nov 2026 10:27:24 +0000 (GMT)
+Received: from nalasex01a.na.qualcomm.com (nalasex01a.na.qualcomm.com [10.47.209.196])
+	by NALASPPMTA05.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTPS id 6AOARNU0272184
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
+	for <poky@lists.yoctoproject.org>; Tue, 24 Nov 2026 10:27:23 GMT
+Received: from hyd-e160-a01-2-03.qualcomm.com (10.80.81.91) by
+ nalasex01a.na.qualcomm.com (10.47.209.196) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.53; Tue, 24 Nov 2026 02:27:22 -0800
+From: Vivek Puar <vpuar@qti.qualcomm.com>
+To: <poky@lists.yoctoproject.org>
+CC: Vivek Puar <vpuar@qti.qualcomm.com>
+Subject: [PATCH] genericarm64: add ttyMSM0 serial console
+Date: Tue, 24 Nov 2026 15:57:08 +0530
+Message-ID: <20261124102708.1431357-1-vpuar@qti.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Originating-IP: [10.80.81.91]
+X-ClientProxiedBy: nasanex01b.na.qualcomm.com (10.46.141.250) To
+ nalasex01a.na.qualcomm.com (10.47.209.196)
+X-QCInternal: smtphost
+X-Authority-Analysis: v=2.4 cv=Y+ptIReN c=1 sm=1 tr=0 ts=6b05668c cx=c_pps
+ a=ouPCqIW2jiPt+lZRy3xVPw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=KqM8su6xhIYA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=EUspDBNiAAAA:8
+ a=HBlZNSKZ-cqriRE-EhYA:9
+X-Proofpoint-GUID: xNyWAdmtRY-KMq3o61I7T4Bzzk6FHvar
+X-Proofpoint-ORIG-GUID: xNyWAdmtRY-KMq3o61I7T4Bzzk6FHvar
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI0MDA0MCBTYWx0ZWRfX3X5QgixCbbr7
+ gjJlViay8NDqSeM5wW5JN41rYT0SiWN+/MXmrVP+GbFkmfkXMZKdl8xj9zcQcWD8utZ3qNKkfbK
+ f616MUJdCYHUIuHPqS7kOIKxP858sb4=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI0MDA0MCBTYWx0ZWRfXyd3SFtuasZjf
+ PgJe9V9PyRNAh9puEAscOXPKBjeq7mCVTRnhepqX7d/TsIwo4wI/GYzvz/JZWTvwo0ey9rNimpG
+ lSjSHuJu8a3FvepEvH9Vj5HIVbFzhR3q781Ljng/kuK1rmSNO7BiYahtLtVWqTENGfIGDVOThMJ
+ Wt/a1PZMyPxvCED578CxN7WHWnQPEeM/+Dra3pcYKvJy1qjfody8pXgHToPU77ru2RXONs9zu4Y
+ MktogR38API2DWqawl6KDIRPpihkBHp2dZe687DYuF3laLwvo/1n9DJfduAU3BCBSa8v+wY7HLR
+ 2R1z4IMJuac4p298uVNvHlH1a/JdCiTGhGNKKU6k5CcnthRvHzSwKGRq60WwyOk6QTtiX4xg25q
+ XABg66qAvRFnbq7nxMwuAJ1xK1IjHEJ3IfhTZ6DbIgxHERdS9hOKh5p+5oa5I1VvnD1eGAzncdV
+ Wy2Zw7nZmq4a9+Zzr1Q==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-24_01,2026-11-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 clxscore=1015 malwarescore=0 adultscore=0 spamscore=0
+ lowpriorityscore=0 bulkscore=0 suspectscore=0 impostorscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611240040
 List-Id: <poky.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <poky@lists.yoctoproject.org>; Fri, 13 Nov 2026 09:20:11 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/poky/message/14001
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <poky@lists.yoctoproject.org>; Tue, 24 Nov 2026 10:27:29 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/poky/message/14002
 Content-Type: text/plain; charset="utf-8"
 
-Those are the patches from the last patch review:
-https://lore.kernel.org/all/cover.1794387818.git.yoann.congal@smile.fr/
+Some platforms using the MSM serial driver expose the debug UART as
+ttyMSM0. The genericarm64 SysVinit image does not currently start a getty
+on this console, preventing access to the login prompt even when ttyMSM0
+is selected as the kernel console.
 
-Passed a-full on autobuilder:
-https://autobuilder.yoctoproject.org/valkyrie/#/builders/29/builds/5102
-* qemuarm64-musl-ptest failed with 15814 – qemuarm64 musl ptest failures
-  retried in https://autobuilder.yoctoproject.org/valkyrie/?#/builders/109/builds/1543
+Add ttyMSM0 to SERIAL_CONSOLES so sysvinit-inittab creates the
+corresponding getty entry.
 
-The following changes since commit 79b6d87030178bed0088ad3b00aa6dfbabac37c4:
+Signed-off-by: Vivek Puar <vpuar@qti.qualcomm.com>
+---
+ meta-yocto-bsp/conf/machine/genericarm64.conf | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-  yocto-bsps: update to v6.18.54 (2026-10-15 16:28:52 +0200)
-
-are available in the Git repository at:
-
-  https://git.yoctoproject.org/meta-yocto-contrib stable/wrynose-next
-  https://git.yoctoproject.org/meta-yocto-contrib/log/?h=stable/wrynose-next
-
-for you to fetch changes up to b60511544c41f5d29d290681e15c9e302f747efe:
-
-  Fix LICENSE file and licensing (2026-11-06 09:53:58 +0100)
-
-----------------------------------------------------------------
-
-Bruce Ashfield (2):
-  yocto-bsps: update to v6.18.57
-  yocto-bsps: update to v6.18.59
-
-Richard Purdie (1):
-  Fix LICENSE file and licensing
-
- LICENSE                                       | 14 ++---------
- LICENSE.MIT                                   | 25 +++++++++++++++++++
- .../lib/oeqa/controllers/beaglebonetarget.py  |  4 +--
- .../lib/oeqa/controllers/grubtarget.py        |  2 +-
- .../linux/linux-yocto_6.18.bbappend           |  2 +-
- 5 files changed, 31 insertions(+), 16 deletions(-)
- create mode 100644 LICENSE.MIT
+diff --git a/meta-yocto-bsp/conf/machine/genericarm64.conf b/meta-yocto-bsp/conf/machine/genericarm64.conf
+index e10bec94..3b9aea36 100644
+--- a/meta-yocto-bsp/conf/machine/genericarm64.conf
++++ b/meta-yocto-bsp/conf/machine/genericarm64.conf
+@@ -41,7 +41,7 @@ WKS_FILE ?= "genericarm64.wks.in"
+ EFI_PROVIDER ?= "${@bb.utils.contains("DISTRO_FEATURES", "systemd", "systemd-boot", "grub-efi", d)}"
+ 
+ # Try to bring up a selection of physical or virtual serial consoles
+-SERIAL_CONSOLES ?= "115200;ttyAMA0 115200;hvc0 115200;ttyS0 115200;ttyS1 115200;ttyS2 115200;ttyPS1"
++SERIAL_CONSOLES ?= "115200;ttyAMA0 115200;hvc0 115200;ttyS0 115200;ttyS1 115200;ttyS2 115200;ttyPS1 115200;ttyMSM0"
+ 
+ # Allow u-boot to be built for use with qemu-system-aarch64.
+ # This u-boot is _not_ suitable for use with real hardware, and the expectation
+-- 
+2.34.1
 
