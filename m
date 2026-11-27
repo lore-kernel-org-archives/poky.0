@@ -1,93 +1,104 @@
-Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.15092.1795516984517842711
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.2273.1795804627556609785
  for <poky@lists.yoctoproject.org>;
- Tue, 24 Nov 2026 02:43:04 -0800
+ Fri, 27 Nov 2026 10:37:07 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linaro.org header.s=google header.b=HKl0Z6lm;
- spf=pass (domain: linaro.org, ip: 209.85.167.54, mailfrom: mikko.rapeli@linaro.org)
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c1479a959aso3169634e87.2
-        for <poky@lists.yoctoproject.org>; Tue, 24 Nov 2026 02:43:04 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=OAcNSYqb;
+ spf=pass (domain: smile.fr, ip: 209.85.221.54, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so7136078f8f.1
+        for <poky@lists.yoctoproject.org>; Fri, 27 Nov 2026 10:37:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1795516982; x=1796121782; darn=lists.yoctoproject.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=og2Tm+0kJAQsQ4jqFUanoSIzKDz5quOm+KsEelnG3Dg=;
-        b=HKl0Z6lmVyhSptS1Fp6mlvsG9kNNJQk/yFaKag+3V0B2kpmKUwAwdwZquVOzbYQz2a
-         CkQsmnrCMp4sJaQmu2/7w02ROb49n+VqFkHSN3Dcv5FGTz9nimW5YSnWcjcthirFC6F4
-         y7G4I9jN1FfkTWFz4yQFTOYYM76+mVlHl3An5AkhwI+33aFNplBbkGjms5bi5I01qOS5
-         epZ10y+rbRC0ZXZYuuzSTYtLzTMZky9YZD2J+Cq7aGt/LZWdlRi6GK5usxYVJji6aJSx
-         g2TKFxrEmD4sUPnjGqgxYBA6G+BgzYMHfDN7GYlpg8r83/3v6JU+KoMtTdRZvzONXPP/
-         AlOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795516982; x=1796121782;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=smile.fr; s=google2; t=1795804626; x=1796409426; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=og2Tm+0kJAQsQ4jqFUanoSIzKDz5quOm+KsEelnG3Dg=;
-        b=fY/aOa3ka/+NB55WnVRMvzCctCs9DW4h/0clYg5BHti6uO5JPw5NIJRE87JnicJ5Ol
-         J05B/q0FIWw53pGCmIhWCPq8q79T7kbrnBkhTEJon+jz+IGolBNnQKn/lORoFcTTxRBt
-         LddqoLsCs8O7+cP38E43Q7W/6vg+ylG3tnPifCLe+v0ju+IjT5xW4lh3zInepinQPrhv
-         G5/J8/NUb3EK0chW79lWyEtOpVpIK0VQkJfuuMS2w/T95xLj1HheY8SIWpTmJD117N5w
-         IL/h0R9I+XOXCpbMigzXDFMSO7Ly6dl6fuU0hrqJuq8mDEV+8PkqqwDDyktmBenWPcn7
-         Guwg==
-X-Gm-Message-State: APuU4Z+30GvDrN9y5gyrFO1aN09i6IRn/7tftpi87Pv4JvJt/Q6xWH7p
-	jm+eDbDEttSTxHRSGhyUYhtadywu3u3I5VeIbwJnLnCfMYwa9B9BlKQoPUMrk/QgkCQ=
-X-Gm-Gg: AZFdTZdNiICJ/ZGV0Hi2mpMIpWnje4WS3aEVi4UeU/PHZf8GqWhlc/9a2RBLKWNmxX3
-	RMLf7BElob/YIAMu2/18ZiV9FMHBfhgmExUYXdQIZJMXx/hPcu5A43a01Fsj6+ysAJxER3sS5h7
-	tDqD9/+AM+3ljvR8SFqe1OFdtTSaB6h9vrUHsiFLAw6hjwYhZW+MxvJw+zS52C1UrEM06Unp2o9
-	eUhLeAEhXvuobXcJLP4b6XewFpQzBfKMOWKEfHH9QP07nyiXvG0eny8b6t6gnDiDrP+nKhUhZg7
-	uiyNeGs8Z2y0vYHmZz9MylLE2vaiCbRC5tLnhSyTJUgUnwTb5Pz3wsfxk07EBXg2r2qqEgOWSyO
-	cpe7TZs3ucMNNhYE2YNWtncRBeVahJdc+KhCQSmeQAdNLM8Q2sOR37RaZwCCwr6V5m2jFmWEPac
-	tkuVef9c7Rwyzoyu4ARM+0aG9gClF9TVG4+sgyWjlP80ISG3QnCI9QxxgNp1bck4EfpT/YYwhec
-	jTW/zhChry1RcQQKwR45W55WlLI9ac7mjTSEkpzam/Vkv6x5DPU8xU4yl245zzmq66XPXM/ueF9
-	cdrnSnMq/ir+6zanJMxpEvT5MAPeYCUbVXjFgg4FBGeMhBx7ZChpNqFk
-X-Received: by 2002:a05:6512:3503:b0:5c1:4a42:fb07 with SMTP id 2adb3069b0e04-5c1bc84b95fmr4210140e87.64.1795516982194;
-        Tue, 24 Nov 2026 02:43:02 -0800 (PST)
-Return-Path: <mikko.rapeli@linaro.org>
-Received: from nuoska (78-27-71-225.bb.dnainternet.fi. [78.27.71.225])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd06432asm3828387e87.69.2026.11.24.02.43.01
+        bh=cPFRiwkDKsCy47b37lyYIhj83xJFiID9a1lQUiDI22A=;
+        b=OAcNSYqbIQjF8pvpj9URmUnFvvLiMUgxv1DwS+++rRu65mMatsG3P6+UEAxHnygYli
+         qR2zDi2CNKcyNBxEJoZvX5q4NowedFKUmLnO7SyihEldvc8pWXPJGAGnMS4FfnoxTVZY
+         zBO+0cJ4tZpOrT5GYfhAWb4DESEoqMCoINu3kv87cGIW9YlOvlkMLnj++hurlRbH2L5+
+         s1S5jQTGKl9CtcrjOKGLXrNVhbooiwlTLOFhV7cwxkTOGpOcv2whu4UAHj85XsIPSVYY
+         yK+cCYyZm7qCa7cXWe+NT0aPRi7sq6RLQlPNX3PwWuDNrIOWiYysiPsDrP9d8BkqDWw4
+         GTFQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795804626; x=1796409426;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cPFRiwkDKsCy47b37lyYIhj83xJFiID9a1lQUiDI22A=;
+        b=xwAoGHtUsp8K5Z0aHIqyTphbY1TynWrVLwlFv2SGsTxjeWGtF/zfWxZWccibk9Le5I
+         4yfUFBjCKUekHrxA+P7Dww1lhJzrYJIQv9G9pLfOz9SmazzouC1JApWoAZkTQmVn6gCe
+         68RrVrpqrfmCuX11hCyUlrBri18320LvHE0e7f+VXW05PFY7loEd43L1ZnLJEjinyISD
+         A98EGBsSnGHa31XWR//eywgwemBgHApoVMxkbLeHc8O4DavHzlcIBQPQRizQ1eFNzU2a
+         zgDd2HtllEm3RTc++kjupta2Waa2xbqoYcGc0dYbr3EeolcQzv8nEaJjjzo+2Kp83X81
+         l47Q==
+X-Gm-Message-State: APuU4Z+BC6RtKrDzU59F/H/zZHUCbkm7vpCjBZ20BUGAeJTUTIZPSs5e
+	x8IvVAWciQlfnNj3+H8hFjVNk3u2e1SXSsH48J1ZR0RNXAiNzg259M3alonrcuAvjjDQGa0s/9b
+	DTn/qacI=
+X-Gm-Gg: AZFdTZfzhAIHio3xDJ+XhimRKlTPlD3ihFBMDv02wgZ8jdKF+Guh/+/kwVaBFB2uHOy
+	8d/5QMMFI63SsNNfpptKnFD1Lt+BO1ERKS+qBAcvj33EZN1kmsDRucidY7hrJbCAsxsGuZ4Jd+P
+	HryyGSAbno7iaWSwau3t4eQsFXB78xqeSCdBwfW4hccTeDr/FSWBTxkImdKLoRWHZUH0QNiSrfP
+	2hje3pyvPyOLdK2uIRa/TIoOXhEO/WLNZfDrugids2kjvVOPKyy8xIY7zqPn7vqOytkm3d1B4kr
+	GCNuGoE4MmQudN8bo4zOGKGvykauAD3DBtqr8mlI16t0Iy3AKTG/2Ns3C2r2XjXYqEgNXok3zl9
+	cpqnP0vGauVuwRC68fftQAkwzVLO7ToXlnhL4e9ntPuyuIvHBBymMx6c9RCUIEy+ajGVx0IQtPJ
+	BKeaam+1PKUqiWxDejrKTalz8pEDu018AtiEVk0WypslKwsl2O75prYOEU314iAH/6UwqPUoohY
+	jtvEt95JVRm/fpEMoKxHjbGGauUk1G1z9EF4b0bU85wvmgvVD2vYA9WTH4akRpYp18wvgGWXfxz
+	FW8exs2UuX+Z5pFwfXFQJouHSv+wx8UJ0OlzurQHnR7LTFUQZfejK9gx3qrGhdJzbJRQd9YQ2Wd
+	aAEEVrn97YBB3l4qpXYrTZyXPAVza
+X-Received: by 2002:a5d:5f4f:0:b0:4a7:35af:c83c with SMTP id ffacd0b85a97d-4abb3e21218mr49176976f8f.43.1795804625492;
+        Fri, 27 Nov 2026 10:37:05 -0800 (PST)
+Return-Path: <yoann.congal@smile.fr>
+Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b70c05b9desm24347092f8f.54.2026.11.27.10.37.05
+        for <poky@lists.yoctoproject.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 24 Nov 2026 02:43:01 -0800 (PST)
-Date: Tue, 24 Nov 2026 12:43:00 +0200
-From: Mikko Rapeli <mikko.rapeli@linaro.org>
-To: vpuar@qti.qualcomm.com
-Cc: poky@lists.yoctoproject.org
-Subject: Re: [poky] [PATCH] genericarm64: add ttyMSM0 serial console
-Message-ID: <awVqNMgLaPYNYqRg@nuoska>
-References: <20261124102708.1431357-1-vpuar@qti.qualcomm.com>
+        Fri, 27 Nov 2026 10:37:05 -0800 (PST)
+From: Yoann Congal <yoann.congal@smile.fr>
+To: poky@lists.yoctoproject.org
+Subject: [meta-yocto][scarthgap 0/1] Patch review
+Date: Fri, 27 Nov 2026 19:36:49 +0100
+Message-ID: <cover.1795804516.git.yoann.congal@smile.fr>
+X-Mailer: git-send-email 2.55.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261124102708.1431357-1-vpuar@qti.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 List-Id: <poky.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <poky@lists.yoctoproject.org>; Tue, 24 Nov 2026 10:43:09 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/poky/message/14003
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <poky@lists.yoctoproject.org>; Fri, 27 Nov 2026 18:37:16 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/poky/message/14004
+Content-Type: text/plain; charset="utf-8"
 
-Hi,
+Please review this set of changes for scarthgap and have comments back by
+end of day Tuesday, December 1.
 
-On Tue, Nov 24, 2026 at 03:57:08PM +0530, Vivek Puar via poky wrote:
-> Some platforms using the MSM serial driver expose the debug UART as
-> ttyMSM0. The genericarm64 SysVinit image does not currently start a getty
-> on this console, preventing access to the login prompt even when ttyMSM0
-> is selected as the kernel console.
-> 
-> Add ttyMSM0 to SERIAL_CONSOLES so sysvinit-inittab creates the
-> corresponding getty entry.
+This series is the last one before releasing 5.0.22.
 
-AFAIK this kind of changes have been rejected in the past. Instead there
-were requests from Ross to implement dynamic tty detection also on sysvinit.
+Passed a-full on autobuilder:
+https://autobuilder.yoctoproject.org/valkyrie/?#/builders/29/builds/5200
+* buildtools/5105 failed on what is most likely a NFS glitch.
+  retried in https://autobuilder.yoctoproject.org/valkyrie/?#/builders/43/builds/5108
+* oe-selftest-fedora/5159 failed with what looks like an old closed
+  AB-INT bug: https://bugzilla.yoctoproject.org/show_bug.cgi?id=13827
+  Retried in https://autobuilder.yoctoproject.org/valkyrie/?#/builders/48/builds/5162
+* qemuarm64-ptest/4991 failed with 16267 – [scarthgap] AB-INT PTEST: python3 failure (test_wrong_cert_tls13)
+  retried in https://autobuilder.yoctoproject.org/valkyrie/?#/builders/61/builds/4994
+I don't think any of those are related to this series.
 
-Since this detection has not been worked on we have changed testing focus to
-systemd variants where tty auto detection works out of the box. These variants
-are default "nodistro" with INIT_MANAGER = "systemd" and "poky-altcfg" distro.
-Latter is sadly picking up the older available 6.18 kernel which may not be
-suitable for all HW targets.
+The following changes since commit 34e15a437a792db6778fe1bf62617b307c7f9945:
 
-Also, non-existing TTYs in SERIAL_CONSOLES may have negative effects with systemd
-as well when systemd waits until timeout for these devices to appear.
+  yocto-bsps: update to v6.6.160 (2026-10-29 10:01:25 +0100)
 
-Cheers,
+are available in the Git repository at:
 
--Mikko
+  https://git.yoctoproject.org/meta-yocto-contrib stable/scarthgap-review
+  https://git.yoctoproject.org/meta-yocto-contrib/log/?h=stable/scarthgap-review
+
+for you to fetch changes up to a3c4919934585082d03e1da5924ab075b6ccf03a:
+
+  yocto-bsps: update to v6.6.162 (2026-11-24 10:58:02 +0100)
+
+----------------------------------------------------------------
+
+Bruce Ashfield (1):
+  yocto-bsps: update to v6.6.162
+
+ .../recipes-kernel/linux/linux-yocto_6.6.bbappend    | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
