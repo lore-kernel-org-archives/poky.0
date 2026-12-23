@@ -1,134 +1,97 @@
-Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.5664.1798009798351660437
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.5842.1798010494585397800
  for <poky@lists.yoctoproject.org>;
- Tue, 22 Dec 2026 23:09:58 -0800
+ Tue, 22 Dec 2026 23:21:34 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linaro.org header.s=google header.b=d6OHjaa5;
- spf=pass (domain: linaro.org, ip: 209.85.167.42, mailfrom: mikko.rapeli@linaro.org)
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c5a4012fd2so1080384e87.1
-        for <poky@lists.yoctoproject.org>; Tue, 22 Dec 2026 23:09:58 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=aztQbmy1;
+ spf=pass (domain: smile.fr, ip: 209.85.128.47, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bdc862b885so15232155e9.2
+        for <poky@lists.yoctoproject.org>; Tue, 22 Dec 2026 23:21:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798009796; x=1798614596; darn=lists.yoctoproject.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8ZXDwYVFug1z7lZVqaLcY908o/fsfN7yJVawZdc868c=;
-        b=d6OHjaa5xxfzktN1EhvML+7EIPaRfeh1oNMGTa7peqf45bj0ZesSSD9aOCJlOWTQQx
-         iGv0GT9p5ckoEF/lpZzgJoZVjiWZFULQrQ+tzXebeahA/O7TcADkCq1xiTqFxtGDHkNs
-         jwUclPvVEaOeD+p0iVyAOTr1WpMcEGry/FxE+uX8IE6ku1PESWTrjFw5XoW6o5LFXXiG
-         6AFMz5ssAQQ+Q/d3k8oGi/p0fqC0p0kabvZi8MJh7kdR932Dl9iKN7BFjt+ivqkJkUoG
-         OwdkxDkPzT0z4C12+BCNaiSY+eAsMsHAL4ktOgqo2v+sPgET0RLmrFSIotEoQAqL6fc5
-         AXSA==
+        d=smile.fr; s=google2; t=1798010493; x=1798615293; darn=lists.yoctoproject.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eg9KOQ+xrHy0qJnPvIy/wToIgBCgS4A2y4ACu/ddJZM=;
+        b=aztQbmy1xysKoQjLzAVE9j4+LklNrlqcQKdbVdWx8P1L+EtKTUEtEWDV9L+9P7IBFs
+         VK3cGil49v2qd/LcLZnR6nr937BLm19iFAz8x5AlGyGsJIb/5CRoc5C5MFdbfH1Sb7j9
+         094G58wOvgsj71QZkTfdXcxgHipnH3X3XCsa4rNIXkzabxLGgCKzm1PFlrucbxNYil9l
+         ycpyDx4yIOQ8Q4h7yqIzsKX27HvSQ6xqn89Tq99u798+zvDiZXW6Jf5BB6V+wrF2yTga
+         bYPkQDRhGfTrh7nH8tzeY22Yn88acMzgzedZcrW/pAuf172rOvgrJsXj6/3V52OHRybf
+         A4QQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798009796; x=1798614596;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8ZXDwYVFug1z7lZVqaLcY908o/fsfN7yJVawZdc868c=;
-        b=EVDu66R/As+58dviuNLaZ1HSNnOhYd8MHXlSWoANeNyDtcYtXiyyPtOQNMeab+NcKL
-         BqneNPbSr4k6+GEUDfVAuMsMql3QDgECltUkx9QXMmVb9X7A9vnc3ditIcvvgKVrt5aU
-         zCUWgRuDmITsIEhlQL1+ketRsxpRc/yI5x3ie1tyxCJ4VBE7COnSc9cvRFXxTqS+9rSC
-         Zxs21LAtLPjYaD6if+Ko5CVIpKc50g2J1odEC1gmU//xZHn74m1YvdLyrwanlB1kUvQ8
-         FNFNqgBDARHTl/yqSIuF9m59PibZNlgFk5723RGnjRBhNiulQVvt7Aes2Z87SmdceHGB
-         mOhQ==
-X-Gm-Message-State: AB4q+uGs/AAI2tuDsExcvwFPh1kB861M47nzaTG9W6TujrErC2UR2HpN
-	wP3WoVXjALA97l1cxOSzdAa+simZ6o1EVns5XxVND2R5IIgdGDHo/jIjYZV5NhSW6ms=
-X-Gm-Gg: AZFdTZesEnUKxNUEVQLinkWJr31RkOfswOXs4myKVL3Hdg/C0OP/p0JraP6m3TPWN4K
-	zRjPUOougORjityQIPn3Ay6vNCQVdaeEHgAd+shfLIOCSP5jX8/bAN1aaZzm+H/HwF5Wfg9VQb+
-	ihiUUtfP+ZFElS41eRJ00Hh3Ca7QcKTKFHbAZcMWZoDWxQeq7hCcAiU2tv2r6jYPOv9OmVtzkQq
-	m/FOSTKFvDXeqE8n4IS+bsxG9jdLwSkd+zKi3JT9OP6iNGUps/s7TMAJNmzbTZT8FlVVoipV0Yy
-	1WfBTz7wsVxP+4mn2Ir4ghMejsPggJa3823DSQf4uNKfXeHYb2uTFOm26067CgLI8v4lYOe5pg/
-	xytP/q3Hz3Cx31Wvy67775uXJX4Goc1f4xDJdxnadancePestNWbISepeCIG5z78SvieoaOa6qd
-	gqXab1UqRd4UIcrYnq7n8vTvJIG05lCew+oHfAYDXdc2boEDaBzgMzOtEJEUR2G/HrJ6MKvDGEt
-	ANTg/19yuMuZzhFH1XM10cVjeu85LCIMyzBm7f6qiH2G2PpXBwdPW3OAR0b5r7t2cKbe4PYg9+V
-	ZR058nsPhw6QU0QNNs1hV6j3KGbWAqYObbEwKgybP28XzJvteog2KR41ehbSq7xeieyC5KqjKyw
-	lnw==
-X-Received: by 2002:a05:6512:1296:b0:5c3:7b2a:f83d with SMTP id 2adb3069b0e04-5c5a3d095d4mr1068769e87.47.1798009796316;
-        Tue, 22 Dec 2026 23:09:56 -0800 (PST)
-Return-Path: <mikko.rapeli@linaro.org>
-Received: from nuoska (78-27-71-225.bb.dnainternet.fi. [78.27.71.225])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5be2df3f1sm489479e87.59.2026.12.22.23.09.55
+        d=1e100.net; s=20260707; t=1798010493; x=1798615293;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eg9KOQ+xrHy0qJnPvIy/wToIgBCgS4A2y4ACu/ddJZM=;
+        b=MHcbjfiWmfzQ4PwaN4iWfjzdHhdCmfBYy87DJu4pVa7aL8RU7V1GVKrVLG8tbhlX9i
+         adGFU+IBbKBe+stbMaMp2BkgSRlKRvmhWK7Li7vvcQEESTuKsYol1gHjh6pYaUSuV2kR
+         AEMpEd9PkTDYTZLZY+0tQFRB852ZOrpzlSONfPjJFFCjbESBH2PYmDLLgmSCq70Mf5nh
+         R/JQhc8m5j0RDQfid8HfBX11y4tj0fxykqqo1HUSIqkk+FwOqwn2vJD7qZSFf1gR+3vH
+         qTAN3jXQi8zH/JoYHElXs532gUbVcJeb8ByAW/8PMPHHssCslvN7gjdTVcIQXEo6bhr6
+         7NpQ==
+X-Gm-Message-State: AB4q+uGJC1hAiMtWQbVNx2N96J9/xq2wiJiy/xdFGjSvh2AqzsDYJ2e6
+	aIfYZODjzOl1pm3LEkN0MmhVCadrxHI1DVbNPxcVCxGMnfAxUvIFHzh2HZakqNZSduOuItIJXYa
+	a4TIah1A=
+X-Gm-Gg: AZFdTZeusbenjk0RRy58SwnBN5a5TFgQzarhRiqNC1h5EInYKFYwMmRVb3GbKLS6eN+
+	D+qbt7tZLrQnAvuPTGLKASq1LA6n/uW60/iwHCXAYumDtQZqFxkLcDeTrbUJrfLR9xyhdm7mjRL
+	QRXJKi2fag2v2LAb6DAXQ6/QHUtQShomnSDDJz1IZdox1qGK8U8RWh9X6acSmla8S6IjMqQgyJv
+	QiW7UvsJnpxjg/L3RYhXQkyolIB53Ru5k6F7EFyyGCz85nYHlaH12q484EZedmTJz4322HtmxmZ
+	oRGa8idBYDnsXjAFdtyYyi+qZ64llHIKN6afR4Ay0cWBmXUSGKFmjzUdMWfVC31Mfj+vDejo0Sd
+	2u7fUeCi2Uur3bjkRsCTtU3rsUmnkVDUCcG7d1N3VNa3NQpwGRICXLUGTkBvOlrlLMSYOcsUvrv
+	A8rMVV33oEPTEX23bvEWhqnrx6+gluvCVNe5FA2c7aLiG2HultnNxIZsJPLZsIVWNZe8VfkxZ6P
+	uIlp4ry2w2ZysL9Iubowj6sQdohXrgWAjghm2TxcTYowbNOs5R0QLRYZ/qyELQNOH6SZLIYApAF
+	QqgpEK56IbFpT8+yAfrIbr5xcfLP8fv/1diBNo1kRXhxfb6kq6cPvBHlglDNad7asw0txo9pUZm
+	Hx5SgKdTn0ACjczTLanNN2VK4XFDANp24UgGbaATB6FcUduwYBFQMcw65mO85Hlhuox1LuUE=
+X-Received: by 2002:a05:600c:a00e:b0:4bd:ba56:1019 with SMTP id 5b1f17b1804b1-4bdcf8b47a3mr87923165e9.19.1798010493080;
+        Tue, 22 Dec 2026 23:21:33 -0800 (PST)
+Return-Path: <yoann.congal@smile.fr>
+Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda37132a1sm299641845e9.2.2026.12.22.23.21.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 23:09:56 -0800 (PST)
-Date: Wed, 23 Dec 2026 09:09:54 +0200
-From: Mikko Rapeli <mikko.rapeli@linaro.org>
-To: xinlon@qti.qualcomm.com
-Cc: poky@lists.yoctoproject.org, Ross Burton <Ross.Burton@arm.com>,
-	Shoudi Li <shoudil@qti.qualcomm.com>
-Subject: Re: [PATCH] genericarm64.conf: install Qualcomm Hamoa IoT EVK
- firmware
-Message-ID: <aytzws87U4Lehe53@nuoska>
-References: <20261223065516.263711-1-xinlon@qti.qualcomm.com>
+        Tue, 22 Dec 2026 23:21:32 -0800 (PST)
+From: Yoann Congal <yoann.congal@smile.fr>
+To: poky@lists.yoctoproject.org
+Cc: Paul Barker <paul@pbarker.dev>
+Subject: [meta-yocto][blacksail 0/4] Pull request (cover letter only)
+Date: Wed, 23 Dec 2026 08:21:23 +0100
+Message-ID: <cover.1798010302.git.yoann.congal@smile.fr>
+X-Mailer: git-send-email 2.55.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223065516.263711-1-xinlon@qti.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 List-Id: <poky.lists.yoctoproject.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <poky@lists.yoctoproject.org>; Wed, 23 Dec 2026 07:09:59 -0000
-X-Groupsio-URL: https://lists.yoctoproject.org/g/poky/message/14014
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <poky@lists.yoctoproject.org>; Wed, 23 Dec 2026 07:21:42 -0000
+X-Groupsio-URL: https://lists.yoctoproject.org/g/poky/message/14015
+Content-Type: text/plain; charset="utf-8"
 
-Hi,
+Those are the patches from the last patch review:
+https://lore.kernel.org/all/cover.1797899075.git.yoann.congal@smile.fr/
 
-On Wed, Dec 23, 2026 at 02:55:15PM +0800, xinlon@qti.qualcomm.com wrote:
-> From: Xinzheng Long <xinlon@qti.qualcomm.com>
-> 
-> Based on meta-qcom packagegroup-hamoa-iot-evk.bb. The WiFi firmware is
-> left out as it would push the initramfs over INITRAMFS_MAXSIZE.
-> 
-> The ADSP and CDSP firmware also has to be in the initramfs: all kernel
-> modules are installed there, so qcom_q6v5_pas probes before the rootfs
-> is mounted and remoteproc fails to load the firmware (-ENOENT) without
-> retrying later. Without ADSP, pmic_glink and UCSI do not come up, so the
-> USB-C ports stay in device mode and e.g. USB Ethernet is not usable.
-> 
-> Signed-off-by: Xinzheng Long <xinlon@qti.qualcomm.com>
+Passed a-full on autobuilder:
+https://autobuilder.yoctoproject.org/valkyrie/?#/builders/29/builds/5365
 
-Reviewed-by: Mikko Rapeli <mikko.rapeli@linaro.org>
+The following changes since commit c5b4882e75c926e44e141efcdb7e3f75945389ab:
 
-> ---
-> Build-tested core-image-initramfs-boot for genericarm64 (poky, master):
-> the initramfs comes to ~323 MB against INITRAMFS_MAXSIZE of 350 MB. With
-> the ath11k-wcn6855/ath12k-wcn7850 WiFi firmware from the meta-qcom
-> packagegroup also included it is ~368 MB, hence they are left out. Happy
-> to send a follow-up raising INITRAMFS_MAXSIZE if WiFi is wanted as well.
+  poky.conf: Bump version for 6.1.1 release (2026-11-14 20:25:56 +0000)
 
-Yes, please increase INITRAMFS_MAXSIZE and include wifi support.
+are available in the Git repository at:
 
-I would also be fine with a core-image-initramfs-boot genericarm64 specific
-bbappend which removes firmware, kernel modules etc which are not needed
-for mounting the rootfs. Main rootfs needs everything but initramfs not.
+  https://git.yoctoproject.org/meta-yocto-contrib stable/blacksail-next
+  https://git.yoctoproject.org/meta-yocto-contrib/log/?h=stable/blacksail-next
 
-Upstream kernel has gotten support for multiple Qualcomm boards and SoC variants
-so I presume a lot of them would need similar firmware files and the size
-limit will likely be hit again.
+for you to fetch changes up to 33da5ad512246f18809efcfbefb33fbc4b6e577e:
 
-Cheers,
+  yocto-bsps: update to v7.2.15 (2026-12-21 11:15:22 +0100)
 
--Mikko
+----------------------------------------------------------------
 
-> The ADSP/CDSP-in-initramfs fix was runtime-tested on a Hamoa IoT EVK with
-> the Arm SystemReady DT ACS image, where the same issue was fixed in
-> https://github.com/ARM-software/arm-systemready/pull/843
-> 
->  meta-yocto-bsp/conf/machine/genericarm64.conf | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/meta-yocto-bsp/conf/machine/genericarm64.conf b/meta-yocto-bsp/conf/machine/genericarm64.conf
-> index e10bec94..da761f9e 100644
-> --- a/meta-yocto-bsp/conf/machine/genericarm64.conf
-> +++ b/meta-yocto-bsp/conf/machine/genericarm64.conf
-> @@ -26,6 +26,10 @@ MACHINE_EXTRA_RRECOMMENDS += "\
->      ${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', 'linux-firmware-qca-wcn6750', '', d)} \
->      linux-firmware-qcom-qcm6490-audio \
->      linux-firmware-qcom-qcm6490-compute \
-> +    ${@bb.utils.contains_any('DISTRO_FEATURES', 'opencl opengl vulkan', 'linux-firmware-qcom-adreno-g705 linux-firmware-qcom-x1e80100-adreno', '', d)} \
-> +    ${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', 'linux-firmware-qca-qca61x4-usb linux-firmware-qca-wcn7850', '', d)} \
-> +    linux-firmware-qcom-x1e80100-audio \
-> +    linux-firmware-qcom-x1e80100-compute \
->      linux-firmware-qcom-vpu \
->  "
->  # increase default size since we install a lot of kernel drivers and firmware by default
-> -- 
-> 2.43.0
-> 
+Bruce Ashfield (4):
+  yocto-bsps: update to v6.18.63
+  yocto-bsps: update to v6.18.65
+  yocto-bsps: update to v6.18.67
+  yocto-bsps: update to v7.2.15
+
+ meta-yocto-bsp/recipes-kernel/linux/linux-yocto_6.18.bbappend | 2 +-
+ meta-yocto-bsp/recipes-kernel/linux/linux-yocto_7.2.bbappend  | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
